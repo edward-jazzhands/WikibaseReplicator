@@ -1,0 +1,22 @@
+# Retrieve Wikidata properties with their labels, aliases, descriptions, and optional URL/URI formatters
+# Filtered to English language results only
+
+SELECT DISTINCT ?propertyWikidata ?propertyLabel ?propertyAlias 
+    ?propertyDescription ?propertyType ?fURL ?cURI 
+WHERE {
+    # Core property data — only properties with all four of these will be included
+    ?propertyWikidata wikibase:directClaim ?p;          # must have a direct claim
+    wikibase:propertyType ?propertyType;                # e.g. string, item, URL, etc.
+    schema:description ?propertyDescription;            # human-readable description
+    rdfs:label ?propertyLabel.                          # human-readable label
+
+    FILTER((LANG(?propertyLabel)) = "en")              # English labels only
+    FILTER((LANG(?propertyDescription)) = "en")        # English descriptions only
+
+    OPTIONAL { ?propertyWikidata wdt:P1630 ?fURL. }    # formatter URL (e.g. for external IDs)
+    OPTIONAL { ?propertyWikidata wdt:P1921 ?cURI. }    # formatter URI for RDF
+
+    # Alias is optional, but if present must also be English
+    OPTIONAL { ?propertyWikidata skos:altLabel ?propertyAlias.
+    FILTER((LANG(?propertyAlias)) = "en") }
+}

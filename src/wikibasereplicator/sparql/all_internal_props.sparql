@@ -1,0 +1,6 @@
+SELECT ?prop WHERE {
+    ?prop a wikibase:Property .
+    FILTER NOT EXISTS { ?prop wikibase:propertyType wikibase:ExternalId }
+    BIND(xsd:integer(STRAFTER(STR(?prop), "http://www.wikidata.org/entity/P")) AS ?propNum)
+}
+ORDER BY ?propNum

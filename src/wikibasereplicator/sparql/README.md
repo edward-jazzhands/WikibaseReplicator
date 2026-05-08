@@ -1,0 +1,1 @@
+I like to keep the SPARQL queries in individual .sparql files. This provides syntax highlighting for the queries if you have SPARQL support in your editor. There is an extension for VSCode that is recommended by this project's `.vscode/extensions.json` file.
